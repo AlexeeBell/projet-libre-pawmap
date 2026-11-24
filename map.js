@@ -1,14 +1,59 @@
+const map = L.map("map");
 
+map.setView([48.428, -71.068], 13);
 
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-     crossorigin=""></script>
+let modeAjout = false;
+let latitude;
+let longitude;
 
-var map = L.map('map').setView([48.411756, -71.051320], 13);
+const formulaire = document.getElementById("formulaire-lieu");
 
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
+document.getElementById("ajouter-lieu")
+    .addEventListener("click", function() {
+        modeAjout = true;
+    });
 
+map.on("click", function(e) {
+
+    if (modeAjout === true) {
+
+        latitude = e.latlng.lat;
+        longitude = e.latlng.lng;
+
+        formulaire.hidden = false;
+
+        modeAjout = false;
+    }
+});
+
+document.getElementById("annuler")
+    .addEventListener("click", function() {
+        formulaire.hidden = true;
+        formulaire.reset();
+    });
+    
+formulaire.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let nom = document.getElementById("nom").value;
+    let categorie = document.getElementById("categorie").value;
+    let condition = document.getElementById("condition").value;
+    let description = document.getElementById("description").value;
+
+    let contenu = document.createElement("div");
+
+    contenu.textContent = nom + " - " + categorie
+        + " - " + condition + " - " + description;
+
+    L.marker([latitude, longitude])
+        .addTo(map)
+        .bindPopup(contenu);
+
+    formulaire.hidden = true;
+    formulaire.reset();
+
+});

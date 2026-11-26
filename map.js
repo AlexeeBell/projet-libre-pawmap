@@ -57,3 +57,31 @@ formulaire.addEventListener("submit", function(e) {
     formulaire.reset();
 
 });
+async function chargerLieux() {
+
+    const { data, error } = await clientSupabase
+        .from("lieux")
+        .select("*");
+
+    if (error) {
+        console.error("Erreur :", error.message);
+        return;
+    }
+
+    data.forEach(function(lieu) {
+
+        let contenu = document.createElement("div");
+
+        contenu.textContent = lieu.nom + " - "
+            + lieu.categorie + " - "
+            + lieu.condition + " - "
+            + lieu.description;
+
+        L.marker([lieu.latitude, lieu.longitude])
+            .addTo(map)
+            .bindPopup(contenu);
+
+    });
+}
+
+chargerLieux();

@@ -1,3 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: arial, sans-serif;
+    background-color: #F7F5EF;
+    color: #293320
+}
+h1 {
+    background-color: #294c3b;
+    color: white;
+    margin: 0;
+    padding: 20px, 40px;
+    font-size: 32px;
+    letter-spacing: -1px;
+}
 #map {
+    width: 94%;
+    height: 550px;
+    margin: 20px, auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000015;
+}
+button {
+    background-color: #294C3B;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: #71977c;
+}
+#ajouter-lieu {
+    margin: 20px 3% 0;
+}
+#formulaire-lieu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+}
+#formulaire-lieu[hidden] {
+    display: none;
+}
+#formulaire-lieu h2 {
+    color: #294C3B;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+#formulaire-lieu label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+#formulaire-lieu input,
+#formulaire-lieu select,
+#formulaire-lieu textarea {
     width: 100%;
-    height: 500px; }
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #dce7d8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: #f7f5ef;
+}
+#formulaire-lieu textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+#annuler {
+    background-color: #dce7d8;
+    color: #294C3B;
+}
+#annuler {
+    background-color: #c5d6c1;
+}

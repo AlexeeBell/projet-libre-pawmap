@@ -1,0 +1,31 @@
+
+
+div {
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(254, 250, 250);
+    width: 300px;
+    height: 400px; 
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgb(250, 218, 221);
+    color:rgb(175, 161, 243);
+    border-radius: 15px;
+}
+
+h1 {
+    color:rgb(210, 32, 139);
+    display: flex;
+    justify-content: center;
+}
+label {
+    display: inline-block;
+    width: 80px;
+}
+
+body {
+    background-color: rgb(137, 207, 240);
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}

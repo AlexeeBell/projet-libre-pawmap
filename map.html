@@ -1,7 +1,58 @@
 <!doctype html>
-  <html>
-    
- <div id="map"></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
+    <title>Pawmap - Carte</title>
 
-  </html>
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="map.css">
+  </head>
+  <body>
+    <h1>Pawmap</h1>
+
+    <button id="ajouter-lieu">Ajouter un lieu</button>
+
+    <div id="map"></div>
+
+    <form id="formulaire-lieu" hidden>
+
+    <h2>Ajouter un lieu</h2>
+
+    <label for="nom">Nom du lieu :</label>
+    <input type="text" id="nom" required>
+
+    <label for="categorie">Catégorie :</label>
+    <select id="categorie">
+        <option value="Commerce">Commerce</option>
+        <option value="Restaurant">Restaurant</option>
+        <option value="Parc">Parc</option>
+        <option value="Lieu public">Lieu public</option>
+        <option value="Autre">Autre</option>
+    </select>
+
+    <label for="condition">Conditions d'accès :</label>
+    <select id="condition">
+        <option value="Intérieur autorisé">Intérieur autorisé</option>
+        <option value="Extérieur seulement">Extérieur seulement</option>
+        <option value="Terrasse seulement">Terrasse seulement</option>
+    </select>
+
+    <label for="description">Description :</label>
+    <textarea id="description"></textarea>
+
+    <button type="submit">Enregistrer</button>
+    <button type="button" id="annuler">Annuler</button>
+
+</form>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="map.js"></script>
+
+  </body>
+</hmtl>

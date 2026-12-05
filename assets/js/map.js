@@ -20,7 +20,7 @@ document.getElementById("ajouter-lieu")
 
             alert("Vous devez vous connecter pour ajouter un lieu.");
 
-            window.location.href = "index.html?login=true";
+            window.location.href = "index.html";
 
             return;
         }
@@ -134,8 +134,7 @@ verifierSession();
 
 boutonConnexion.addEventListener("click", function() {
 
-    window.location.href = "index.html";
-
+    window.location.href = "index.html?login=true";
 });
 boutonDeconnexion.addEventListener("click", async function() {
 

@@ -12,8 +12,21 @@ let longitude;
 const formulaire = document.getElementById("formulaire-lieu");
 
 document.getElementById("ajouter-lieu")
-    .addEventListener("click", function() {
+    .addEventListener("click", async function() {
+
+        const { user } = await Auth.getUser();
+
+        if (!user) {
+
+            alert("Vous devez vous connecter pour ajouter un lieu.");
+
+            window.location.href = "index.html";
+
+            return;
+        }
+
         modeAjout = true;
+
     });
 
 map.on("click", function(e) {
@@ -35,7 +48,7 @@ document.getElementById("annuler")
         formulaire.reset();
     });
     
-formulaire.addEventListener("submit", function(e) {
+formulaire.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
@@ -43,6 +56,21 @@ formulaire.addEventListener("submit", function(e) {
     let categorie = document.getElementById("categorie").value;
     let condition = document.getElementById("condition").value;
     let description = document.getElementById("description").value;
+    const { error } = await supabaseClient
+    .from("lieux")
+    .insert({
+        nom: nom,
+        categorie: categorie,
+        condition: condition,
+        description: description,
+        latitude: latitude,
+        longitude: longitude
+    });
+
+if (error) {
+    alert("Erreur : " + error.message);
+    return;
+}
 
     let contenu = document.createElement("div");
 
@@ -59,9 +87,9 @@ formulaire.addEventListener("submit", function(e) {
 });
 async function chargerLieux() {
 
-    const { data, error } = await clientSupabase
-        .from("lieux")
-        .select("*");
+    const { data, error } = await supabaseClient
+    .from("lieux")
+    .select("*");
 
     if (error) {
         console.error("Erreur :", error.message);
@@ -85,3 +113,39 @@ async function chargerLieux() {
 }
 
 chargerLieux();
+
+const boutonConnexion = document.getElementById("connexion");
+const boutonDeconnexion = document.getElementById("deconnexion");
+
+async function verifierSession() {
+
+    const { user } = await Auth.getUser();
+
+    if (user) {
+        boutonConnexion.hidden = true;
+        boutonDeconnexion.hidden = false;
+    } else {
+        boutonConnexion.hidden = false;
+        boutonDeconnexion.hidden = true;
+    }
+}
+
+verifierSession();
+
+boutonConnexion.addEventListener("click", function() {
+
+    window.location.href = "index.html";
+
+});
+boutonDeconnexion.addEventListener("click", async function() {
+
+    const { error } = await Auth.signOut();
+
+    if (error) {
+        alert("Erreur : " + error.message);
+        return;
+    }
+
+    window.location.reload();
+
+});

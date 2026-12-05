@@ -1,68 +1,93 @@
 const inputEmailsignup = document.getElementById("signup-email");
-console.log(inputEmailsignup);
 const inputPasswordsignup = document.getElementById("signup-password");
 
 const inputEmailsignin = document.getElementById("signin-email");
-console.log(inputEmailsignin);
 const inputPasswordsignin = document.getElementById("signin-password");
 
 function readCredentials(inputEmail, inputPassword) {
-  return {
-    email: inputEmail.value.trim(),
-    password: inputPassword.value,
-  };
+    return {
+        email: inputEmail.value.trim(),
+        password: inputPassword.value,
+    };
 }
 
 function validateCredentials(credentials) {
-  if (!credentials.email) 
-    return "Veuillez saisir votre adresse courriel.";
-  if (!credentials.password) 
-    return "Veuillez saisir votre mot de passe.";
-  return null;
+    if (!credentials.email)
+        return "Veuillez saisir votre adresse courriel.";
+
+    if (!credentials.password)
+        return "Veuillez saisir votre mot de passe.";
+
+    return null;
 }
+
 
 function getValidCredentials(inputEmail, inputPassword) {
-  const credentials = readCredentials(inputEmail, inputPassword);
-  const validationError = validateCredentials(credentials);
-  if (validationError) {
-    console.log(validationError);
-    return null;
-  }
-  return credentials;
+
+    const credentials = readCredentials(inputEmail, inputPassword);
+    const validationError = validateCredentials(credentials);
+
+    if (validationError) {
+        alert(validationError);
+        return null;
+    }
+
+    return credentials;
 }
+document.getElementById("form-signin")
+    .addEventListener("submit", async (event) => {
 
+        event.preventDefault();
 
-console.log(document.getElementById("form-signin"));
-document.getElementById("form-signin").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  
-  const credentials = getValidCredentials(inputEmailsignin, inputPasswordsignin);
-  if (!credentials) return;
-  
-  const { error } = await Auth.signIn(credentials.email, credentials.password);
-  if (error) {
-    console.log(error);
-  }
-});
+        const credentials = getValidCredentials(
+            inputEmailsignin,
+            inputPasswordsignin
+        );
 
+        if (!credentials) return;
 
-document.getElementById("form-signup").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const credentials = getValidCredentials(inputEmailsignup, inputPasswordsignup);
-  if (!credentials) return;
+        const { error } = await Auth.signIn(
+            credentials.email,
+            credentials.password
+        );
 
-  const { error } = await Auth.signUp(credentials.email, credentials.password);
-  if (error) {
-    console.log(error);
-  } else {
-    console.log("Compte créé. Veuillez vérifier votre adresse courriel pour confirmer l'inscription.");
-  }
-});
+        if (error) {
+            alert("Échec de la connexion : " + error.message);
+        }
+    });
 
+document.getElementById("form-signup")
+    .addEventListener("submit", async (event) => {
 
+        event.preventDefault();
+
+        const credentials = getValidCredentials(
+            inputEmailsignup,
+            inputPasswordsignup
+        );
+
+        if (!credentials) return;
+
+        const nom = document.getElementById("name").value;
+        const prenom = document.getElementById("surname").value;
+
+        const username = prenom + " " + nom;
+
+        const { error } = await Auth.signUp(
+            credentials.email,
+            credentials.password,
+            username
+        );
+
+        if (error) {
+            alert("Erreur : " + error.message);
+        } else {
+            alert("Compte créé ! Si la confirmation par courriel est activée, veuillez vérifier votre boîte de réception.");
+        }
+    });
 
 Auth.onSessionChange((event, session) => {
-  if (session?.user) {
-    window.location.replace("conversations.html");
-  }
+    if (session?.user) {
+        window.location.replace("map.html");
+    }
 });

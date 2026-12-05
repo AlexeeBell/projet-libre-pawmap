@@ -41,9 +41,6 @@ button {
 button:hover {
     background-color: rgb(175, 161, 243);
 }
-#ajouter-lieu {
-    margin: 20px 3% 0;
-}
 #formulaire-lieu {
     position: fixed;
     top: 50%;
@@ -107,4 +104,21 @@ button:hover {
 }
 #annuler:hover {
     background-color: rgb(137, 207, 240);
+}
+.barre-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 3% 0;
+    gap: 10px;
+}
+
+#connexion,
+#deconnexion {
+    background-color: rgb(175, 161, 243);
+}
+
+#connexion:hover,
+#deconnexion:hover {
+    background-color: rgb(144, 238, 144);
 }

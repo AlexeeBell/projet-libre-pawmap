@@ -29,3 +29,10 @@ body {
     background-repeat: no-repeat;
 
 }
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+}

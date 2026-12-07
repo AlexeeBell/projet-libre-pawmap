@@ -83,13 +83,16 @@ if (error) {
 
     formulaire.hidden = true;
     formulaire.reset();
+    window.location.reload();
 
 });
 async function chargerLieux() {
 
+    const { user } = await Auth.getUser();
+
     const { data, error } = await supabaseClient
-    .from("lieux")
-    .select("*");
+        .from("lieux")
+        .select("*");
 
     if (error) {
         console.error("Erreur :", error.message);
@@ -98,16 +101,66 @@ async function chargerLieux() {
 
     data.forEach(function(lieu) {
 
-        let contenu = document.createElement("div");
+       let contenu = document.createElement("div");
+        contenu.className = "popup-lieu";
 
-        contenu.textContent = lieu.nom + " - "
-            + lieu.categorie + " - "
-            + lieu.condition + " - "
-            + lieu.description;
+        let titre = document.createElement("h3");
+            titre.textContent = lieu.nom;
+            contenu.appendChild(titre);
 
-        L.marker([lieu.latitude, lieu.longitude])
-            .addTo(map)
-            .bindPopup(contenu);
+        let categorie = document.createElement("p");
+            categorie.className = "popup-categorie";
+            categorie.textContent = lieu.categorie;
+            contenu.appendChild(categorie);
+
+        let condition = document.createElement("p");
+            condition.className = "popup-condition";
+            condition.textContent = "🐾 " + lieu.condition;
+            contenu.appendChild(condition);
+
+        let description = document.createElement("p");
+            description.className = "popup-description";
+            description.textContent = lieu.description || "";
+            contenu.appendChild(description);
+
+        let marqueur = L.marker([
+            lieu.latitude,
+            lieu.longitude
+        ]).addTo(map);
+
+        if (user && user.id === lieu.user_id) {
+
+            let boutonSupprimer = document.createElement("button");
+
+            boutonSupprimer.textContent = "Supprimer ce lieu";
+            boutonSupprimer.className = "bouton-supprimer";
+
+            boutonSupprimer.addEventListener("click", async function() {
+
+                if (!confirm("Voulez-vous vraiment supprimer ce lieu ?")) {
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from("lieux")
+                    .delete()
+                    .eq("id", lieu.id)
+                    .select("id");
+
+                if (error || !data?.length) {
+                    alert("Impossible de supprimer ce lieu.");
+                    return;
+                }
+
+                map.removeLayer(marqueur);
+
+            });
+
+            contenu.appendChild(document.createElement("br"));
+            contenu.appendChild(boutonSupprimer);
+        }
+
+        marqueur.bindPopup(contenu);
 
     });
 }
